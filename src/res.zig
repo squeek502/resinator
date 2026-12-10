@@ -77,7 +77,7 @@ pub const RT = enum(u8) {
 
 /// https://learn.microsoft.com/en-us/windows/win32/menurc/common-resource-attributes
 /// https://learn.microsoft.com/en-us/windows/win32/menurc/resourceheader
-pub const MemoryFlags = packed struct(u16) {
+pub const MemoryFlags = bitpack struct(u16) {
     value: u16,
 
     pub const MOVEABLE: u16 = 0x10;
@@ -146,7 +146,7 @@ pub const MemoryFlags = packed struct(u16) {
 };
 
 /// https://learn.microsoft.com/en-us/windows/win32/intl/language-identifiers
-pub const Language = packed struct(u16) {
+pub const Language = bitpack struct(u16) {
     // Note: This is the default no matter what locale the current system is set to,
     //       e.g. even if the system's locale is en-GB, en-US will still be the
     //       default language for resources in the Win32 rc compiler.
@@ -407,7 +407,7 @@ pub const NameOrOrdinal = union(enum) {
         switch (self) {
             .ordinal => |ordinal| {
                 if (ordinal >= 256) return null;
-                switch (@as(RT, @enumFromInt(ordinal))) {
+                switch (@as(RT, @fromBackingInt(@intCast(ordinal)))) {
                     .ACCELERATOR,
                     .ANICURSOR,
                     .ANIICON,
@@ -456,7 +456,7 @@ pub const NameOrOrdinal = union(enum) {
                 try w.print("{f}", .{std.unicode.fmtUtf16Le(name)});
             },
             .ordinal => |ordinal| {
-                if (std.enums.tagName(RT, @enumFromInt(ordinal))) |predefined_type_name| {
+                if (std.enums.tagName(RT, @fromBackingInt(@intCast(ordinal)))) |predefined_type_name| {
                     try w.print("{s}", .{predefined_type_name});
                 } else {
                     try w.print("{d}", .{ordinal});
