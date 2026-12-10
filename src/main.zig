@@ -792,7 +792,7 @@ fn getIncludePaths(
                         .cpu_arch = includes_arch,
                         .abi = .gnu,
                     };
-                    const target = std.zig.resolveTargetQueryOrFatal(io, target_query);
+                    const target = std.zig.resolveTargetQueryOrFatal(io, arena, target_query);
                     const is_native_abi = target_query.isNativeAbi();
                     const detected_libc = std.zig.LibCDirs.detect(
                         arena,

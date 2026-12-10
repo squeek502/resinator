@@ -46,7 +46,7 @@ pub fn extractMingwIncludes(allocator: Allocator, io: Io, env_map: *const std.pr
         .verify_checksum = false,
     });
 
-    try std.tar.pipeToFileSystem(io, resinator_cache_dir, &decompress.reader, .{ .mode_mode = .ignore });
+    try std.tar.extract(io, resinator_cache_dir, &decompress.reader, .{ .mode_mode = .ignore });
     const include_ver_contents = std.fmt.comptimePrint("{}", .{include_ver});
     try resinator_cache_dir.writeFile(io, .{ .sub_path = "include_ver", .data = include_ver_contents });
 
