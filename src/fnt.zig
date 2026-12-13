@@ -284,7 +284,7 @@ test "name errors" {
 }
 
 test "too short of a file" {
-    var buf = [_]u8{0} ** 100;
+    var buf: [100]u8 = @splat(0);
     var fbs = std.Io.fixedBufferStream(&buf);
 
     try std.testing.expectError(

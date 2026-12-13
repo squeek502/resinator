@@ -306,7 +306,7 @@ pub fn writeCoff(
     try writeSymbol(writer, .{
         .name = ".rsrc$01".*,
         .value = 0,
-        .section_number = @fromBackingInt(@intCast(1)),
+        .section_number = @fromBackingInt(1),
         .type = .{
             .base_type = .NULL,
             .complex_type = .NULL,

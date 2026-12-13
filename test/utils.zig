@@ -494,9 +494,9 @@ pub fn stripAndFixupCoff(allocator: Allocator, reader: *std.Io.Reader, writer: *
                 try reader.discardAll(std.coff.Symbol.sizeOf());
             }
         } else {
-            const section_number: std.coff.SectionNumber = @enumFromInt(std.mem.readInt(i16, symbol_bytes[12..14], .little));
+            const section_number: std.coff.SectionNumber = @fromBackingInt(std.mem.readInt(i16, symbol_bytes[12..14], .little));
             if (name[0] != '@' and section_number != .UNDEFINED and section_number != .ABSOLUTE and section_number != .DEBUG) {
-                std.mem.writeInt(u16, symbol_bytes[12..14], @as(u16, @intCast(@intFromEnum(section_number))) - stripped_sections, .little);
+                std.mem.writeInt(u16, symbol_bytes[12..14], @as(u16, @intCast(@backingInt(section_number))) - stripped_sections, .little);
             }
             try writer.writeAll(symbol_bytes);
             std.debug.assert(number_of_aux_symbols <= 1);
@@ -847,7 +847,7 @@ pub fn writeRandomValidResource(allocator: Allocator, rand: std.Random, writer: 
         // Avoid a cvtres.exe miscompilation where DLGINCLUDE resources are excluded, but their name
         // value is written into the strings section anyway (even though it is not referenced by anything).
         // This is a hacky approach, but we just force the ID to be an ordinal whenever the type is DLGINCLUDE.
-        if (type_value == .ordinal and type_value.ordinal == @intFromEnum(resinator.res.RT.DLGINCLUDE)) {
+        if (type_value == .ordinal and type_value.ordinal == @backingInt(resinator.res.RT.DLGINCLUDE)) {
             if (options.set_name != null and options.set_name.? == .ordinal)
                 break :name_value options.set_name.?;
             break :name_value resinator.res.NameOrOrdinal{ .ordinal = rand.int(u16) };

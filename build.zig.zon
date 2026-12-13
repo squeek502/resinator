@@ -2,10 +2,11 @@
     .name = .resinator,
     .version = "0.2.0",
     .fingerprint = 0xf8223bb821ba5ab2,
+    .minimum_zig_version = "0.18.0-dev.1452+1261d08ff",
     .dependencies = .{
         .aro = .{
-            .url = "https://github.com/Vexu/arocc/archive/393207386481be2d6319ddaea5b111d1a09894c2.tar.gz",
-            .hash = "aro-0.0.0-JSD1QpWCNwAHCON1wfPICSR2IgJ1mzXc31TuEvEcZPc9",
+            .url = "git+https://codeberg.org/ziglang/arocc#3735970467c037e8f7d7c50b75672828ef299857",
+            .hash = "aro-0.2.0-dev-zsf-JSD1QiTKOQBy5FN3errNwKFv8Z2yvCCmr3x8PQWbm6RI",
         },
         .compressed_mingw_includes = .{
             .url = "https://github.com/squeek502/compressed_mingw_includes/releases/download/1.0.3/compressed_mingw_includes.tar",

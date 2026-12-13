@@ -14,6 +14,7 @@ pub fn preprocess(
     argv: []const []const u8,
     maybe_dependencies: ?*Dependencies,
 ) PreprocessError!void {
+    var tc_opts: aro.Toolchain.Options = .{ .aro_name = "arocc" };
     var driver: aro.Driver = .{ .comp = comp, .diagnostics = comp.diagnostics };
     defer driver.deinit();
 
@@ -22,7 +23,6 @@ pub fn preprocess(
 
     var discard_buffer: [64]u8 = undefined;
     var discarding: std.Io.Writer.Discarding = .init(&discard_buffer);
-    var tc_opts: aro.Toolchain.Options = .{ .aro_name = "arocc" };
     _ = driver.parseArgs(&tc_opts, &discarding.writer, &macro_buf, argv) catch |err| switch (err) {
         error.FatalError => return error.ArgError,
         error.OutOfMemory => |e| return e,

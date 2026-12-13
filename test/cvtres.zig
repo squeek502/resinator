@@ -25,7 +25,7 @@ test "writeCoff" {
 
         try writeCoff(std.testing.allocator, &buf.writer, &.{
             .{
-                .type_value = .{ .ordinal = @intFromEnum(res.RT.RCDATA) },
+                .type_value = .{ .ordinal = @backingInt(res.RT.RCDATA) },
                 .name_value = .{ .ordinal = 1 },
                 .data_version = 0,
                 .memory_flags = .{ .value = 0 },
