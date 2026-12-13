@@ -1,6 +1,6 @@
 .{
     .name = .resinator,
-    .version = "0.2.0",
+    .version = "0.3.0-dev.1",
     .fingerprint = 0xf8223bb821ba5ab2,
     .minimum_zig_version = "0.18.0-dev.1452+1261d08ff",
     .dependencies = .{
