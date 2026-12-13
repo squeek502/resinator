@@ -1699,7 +1699,7 @@ pub const Compiler = struct {
             height,
         );
 
-        var controls_by_id: std.AutoHashMapUnmanaged(u32, *const Node.ControlStatement) = .empty;
+        var controls_by_id: std.hash_map.Auto(u32, *const Node.ControlStatement) = .empty;
         // Number of controls are guaranteed by the parser to be within maxInt(u16).
         try controls_by_id.ensureTotalCapacity(self.allocator, @as(u16, @intCast(node.controls.len)));
         defer controls_by_id.deinit(self.allocator);
@@ -1811,7 +1811,7 @@ pub const Compiler = struct {
         data_writer: *std.Io.Writer,
         resource: ResourceType,
         bytes_written_so_far: u32,
-        controls_by_id: *std.AutoHashMapUnmanaged(u32, *const Node.ControlStatement),
+        controls_by_id: *std.hash_map.Auto(u32, *const Node.ControlStatement),
     ) !void {
         const control_type = rc.Control.map.get(control.type.slice(self.source)).?;
 
@@ -2943,7 +2943,7 @@ pub const SearchDir = struct {
 pub const FontDir = struct {
     fonts: std.ArrayList(Font) = .empty,
     /// To keep track of which ids are set and where they were set from
-    ids: std.AutoHashMapUnmanaged(u16, Token) = .empty,
+    ids: std.hash_map.Auto(u16, Token) = .empty,
 
     pub const Font = struct {
         id: u16,
@@ -3049,7 +3049,7 @@ pub const StringTablesByLanguage = struct {
     /// when the first STRINGTABLE for the language was defined, and all blocks for a given
     /// language are written contiguously.
     /// Using an ArrayHashMap here gives us this property for free.
-    tables: std.AutoArrayHashMapUnmanaged(res.Language, StringTable) = .empty,
+    tables: std.array_hash_map.Auto(res.Language, StringTable) = .empty,
 
     pub fn deinit(self: *StringTablesByLanguage, allocator: Allocator) void {
         self.tables.deinit(allocator);
@@ -3080,7 +3080,7 @@ pub const StringTable = struct {
     /// was added to the block (i.e. `STRINGTABLE { 16 "b" 0 "a" }` would then get written
     /// with block ID 2 (the one with "b") first and block ID 1 (the one with "a") second).
     /// Using an ArrayHashMap here gives us this property for free.
-    blocks: std.AutoArrayHashMapUnmanaged(u16, Block) = .empty,
+    blocks: std.array_hash_map.Auto(u16, Block) = .empty,
 
     pub const Block = struct {
         strings: std.ArrayList(Token) = .empty,
