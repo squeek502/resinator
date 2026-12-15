@@ -1,8 +1,8 @@
 .{
     .name = .resinator,
-    .version = "0.3.0-dev.3",
+    .version = "0.3.0-dev.4",
     .fingerprint = 0xf8223bb821ba5ab2,
-    .minimum_zig_version = "0.18.0-dev.1791+acc94da02",
+    .minimum_zig_version = "0.18.0-dev.1813+f034c7617",
     .dependencies = .{
         .aro = .{
             .url = "git+https://codeberg.org/ziglang/arocc#d92d31f6b5d872a82a70231e06a3574b30fb2518",
